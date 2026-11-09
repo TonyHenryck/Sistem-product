@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Meus Plantões</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --bg:#f4f7f6; --card:#fff; --txt:#12312d; --mut:#6b807c; --line:#dbe5e3;
+  --pri:#0f766e; --pri-t:#fff; --warn:#b45309; --ok:#15803d; --err:#b91c1c;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c1816; --card:#142623; --txt:#e6f2ef; --mut:#8aa6a1; --line:#25403b; --pri:#2dd4bf; --pri-t:#04201c; --warn:#fbbf24; --ok:#4ade80; --err:#f87171}
+  .card,.modal,nav,header,input,select,textarea{background:#142623!important}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:18px;margin:0}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}
+.mut{color:var(--mut);font-size:13px}
+h2{font-size:15px;margin:0 0 8px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--pri);color:var(--pri-t);font-weight:600}
+button.sec{background:transparent;color:var(--txt);border:1px solid var(--line)}
+button.ico{background:transparent;color:var(--txt);font-size:22px;padding:4px 12px}
+button.danger{background:transparent;color:var(--err);border:1px solid var(--err)}
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;font-size:30px;padding:0;box-shadow:0 6px 18px #0004;z-index:6}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:transparent;color:var(--mut);border-radius:0;padding:12px 4px;font-size:13px}
+nav button.on{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dw{font-size:12px;color:var(--mut)}
+.d{aspect-ratio:1;border-radius:10px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;cursor:pointer;background:transparent;color:var(--txt);padding:0;font-weight:500}
+.d.out{opacity:.3}.d.hoje{border-color:var(--pri)}.d.sel{background:var(--pri);color:var(--pri-t)}
+.dots{display:flex;gap:3px;height:7px;margin-top:2px}.dots i{width:7px;height:7px;border-radius:50%;display:block}
+.pl{border-left:5px solid var(--c,#999);padding:10px 12px;margin-bottom:8px;background:var(--bg);border-radius:10px;cursor:pointer}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.t-agendado{color:var(--mut)}.t-realizado{color:var(--warn)}.t-pago{color:var(--ok)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{font-size:26px;font-weight:800}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt)}
+.back{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.back.on{display:flex}
+.modal{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar b{display:block;height:100%}
+.empty{text-align:center;color:var(--mut);padding:18px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="tit">Meus Plantões</h1>
+  <button class="sec" id="btnHoje">Hoje</button>
+</header>
+<main id="app"></main>
+<button class="fab" id="fab" aria-label="Novo plantão">+</button>
+<nav>
+  <button data-v="agenda" class="on">📅<br>Agenda</button>
+  <button data-v="resumo">📊<br>Resumo</button>
+  <button data-v="locais">🏥<br>Locais</button>
+</nav>
+<div class="back" id="back"><div class="modal" id="modal"></div></div>
+
+<script>
+'use strict';
+const CHAVE='plantoes.v1';
+const CORES=['#0f766e','#7c3aed','#db2777','#ea580c','#2563eb','#65a30d'];
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const STATUS={agendado:'Agendado',realizado:'Realizado',pago:'Pago'};
+
+/* ---------- estado ---------- */
+const padrao=()=>({
+  locais:[
+    {id:'l1',nome:'Nutrimax',cor:CORES[0],valor:0,inicio:'07:00',fim:'19:00'},
+    {id:'l2',nome:'Macro Regional',cor:CORES[1],valor:0,inicio:'07:00',fim:'19:00'}
+  ],plantoes:[]
+});
+let S;
+try{S=JSON.parse(localStorage.getItem(CHAVE))||padrao()}catch(e){S=padrao()}
+const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch(e){alert('Não foi possível salvar neste navegador.')}};
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const doIso=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const br=s=>s.split('-').reverse().join('/');
+const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
+const brd=s=>`${DIAS[doIso(s).getDay()]}, ${br(s)}`;
+const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const local=id=>S.locais.find(l=>l.id===id)||{nome:'(removido)',cor:'#999',valor:0};
+const horas=p=>{const[a,b]=p.inicio.split(':').map(Number),[c,d]=p.fim.split(':').map(Number);let m=(c*60+d)-(a*60+b);if(m<=0)m+=1440;return m/60};
+const fmtH=h=>Number.isInteger(h)?`${h}h`:`${h.toFixed(1).replace('.',',')}h`;
+const comp=s=>s.slice(0,7);
+
+let view='agenda';
+let hoje=new Date();
+let mes=new Date(hoje.getFullYear(),hoje.getMonth(),1);
+let sel=iso(hoje);
+
+/* ---------- render ---------- */
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  $('#fab').style.display=view==='locais'?'none':'block';
+  $('#app').innerHTML={agenda:vAgenda,resumo:vResumo,locais:vLocais}[view]();
+}
+const navMes=n=>{mes=new Date(mes.getFullYear(),mes.getMonth()+n,1);render()};
+const tituloMes=()=>`<div class="row between" style="margin-bottom:10px">
+  <button class="ico" onclick="navMes(-1)" aria-label="Mês anterior">‹</button>
+  <b>${MESES[mes.getMonth()]} ${mes.getFullYear()}</b>
+  <button class="ico" onclick="navMes(1)" aria-label="Próximo mês">›</button></div>`;
+
+function cardPl(p){
+  const l=local(p.localId);
+  return `<div class="pl" style="--c:${esc(l.cor)}" onclick="abrirForm('${p.id}')">
+    <div class="row between"><b>${esc(l.nome)}</b><span class="tag t-${p.status}">${STATUS[p.status]}</span></div>
+    <div class="mut">${brd(p.data)} · ${p.inicio}–${p.fim} (${fmtH(horas(p))}) · ${brl(p.valor)}</div>
+    ${p.obs?`<div class="mut">${esc(p.obs)}</div>`:''}</div>`;
+}
+
+function vAgenda(){
+  const prox=S.plantoes.filter(p=>p.data>=iso(hoje)&&p.status==='agendado').sort((a,b)=>(a.data+a.inicio).localeCompare(b.data+b.inicio))[0];
+  const ano=mes.getFullYear(),m=mes.getMonth(),prim=new Date(ano,m,1);
+  const ini=new Date(ano,m,1-prim.getDay());
+  let g=DIAS.map(d=>`<div class="dw">${d}</div>`).join('');
+  for(let i=0;i<42;i++){
+    const dt=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+i),s=iso(dt);
+    const ps=S.plantoes.filter(p=>p.data===s);
+    const cores=[...new Set(ps.map(p=>local(p.localId).cor))].slice(0,3);
+    g+=`<button class="d ${dt.getMonth()!==m?'out':''} ${s===iso(hoje)?'hoje':''} ${s===sel?'sel':''}" onclick="sel='${s}';render()">
+      ${dt.getDate()}<span class="dots">${cores.map(c=>`<i style="background:${s===sel?'currentColor':esc(c)}"></i>`).join('')}</span></button>`;
+  }
+  const doDia=S.plantoes.filter(p=>p.data===sel).sort((a,b)=>a.inicio.localeCompare(b.inicio));
+  const doMes=S.plantoes.filter(p=>comp(p.data)===comp(iso(mes))).sort((a,b)=>(a.data+a.inicio).localeCompare(b.data+b.inicio));
+  return `${prox?`<div class="card"><div class="mut">Próximo plantão</div>
+      <div class="big" style="color:${esc(local(prox.localId).cor)}">${esc(local(prox.localId).nome)}</div>
+      <div>${brd(prox.data)} · ${prox.inicio}–${prox.fim}</div></div>`:''}
+    <div class="card">${tituloMes()}<div class="cal">${g}</div>
+      <div class="row" style="flex-wrap:wrap;margin-top:12px">${S.locais.map(l=>`<span class="mut"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(l.cor)}"></i> ${esc(l.nome)}</span>`).join('&nbsp;&nbsp;')}</div></div>
+    <div class="card"><h2>${brd(sel)}</h2>${doDia.length?doDia.map(cardPl).join(''):'<div class="empty">Nenhum plantão neste dia.</div>'}
+      <button class="sec" style="width:100%" onclick="abrirForm()">+ Adicionar plantão neste dia</button></div>
+    <div class="card"><h2>Todos de ${MESES[mes.getMonth()]}</h2>${doMes.length?doMes.map(cardPl).join(''):'<div class="empty">Sem plantões neste mês.</div>'}</div>`;
+}
+
+function vResumo(){
+  const c=comp(iso(mes));
+  const ps=S.plantoes.filter(p=>comp(p.data)===c);
+  const soma=(a,f)=>a.reduce((t,p)=>t+f(p),0);
+  const total=soma(ps,p=>+p.valor||0);
+  const pago=soma(ps.filter(p=>p.status==='pago'),p=>+p.valor||0);
+  const pend=soma(ps.filter(p=>p.status==='realizado'),p=>+p.valor||0);
+  const prev=soma(ps.filter(p=>p.status==='agendado'),p=>+p.valor||0);
+  const hrs=soma(ps.filter(p=>p.status!=='agendado'),horas);
+  const porLocal=S.locais.map(l=>{const a=ps.filter(p=>p.localId===l.id);return{l,n:a.length,h:soma(a,horas),v:soma(a,p=>+p.valor||0)}}).filter(x=>x.n);
+  const maxV=Math.max(1,...porLocal.map(x=>x.v));
+  return `<div class="card">${tituloMes()}
+    <div class="grid2">
+      <div><div class="mut">Plantões</div><div class="big">${ps.length}</div></div>
+      <div><div class="mut">Horas feitas</div><div class="big">${fmtH(hrs)}</div></div>
+      <div><div class="mut">Recebido</div><div class="big" style="color:var(--ok)">${brl(pago)}</div></div>
+      <div><div class="mut">A receber</div><div class="big" style="color:var(--warn)">${brl(pend)}</div></div>
+    </div>
+    <div class="mut" style="margin-top:10px">Agendado (previsto): ${brl(prev)} · Total do mês: ${brl(total)}</div></div>
+    <div class="card"><h2>Por local</h2>${porLocal.length?porLocal.map(x=>`
+      <div style="margin-bottom:12px"><div class="row between"><b>${esc(x.l.nome)}</b><span>${brl(x.v)}</span></div>
+      <div class="mut">${x.n} plantão(ões) · ${fmtH(x.h)}</div>
+      <div class="bar"><b style="width:${x.v/maxV*100}%;background:${esc(x.l.cor)}"></b></div></div>`).join(''):'<div class="empty">Sem dados neste mês.</div>'}</div>
+    <div class="card"><h2>Backup</h2><div class="mut" style="margin-bottom:8px">Os dados ficam só neste aparelho. Faça backup de vez em quando.</div>
+      <div class="grid2"><button class="sec" onclick="exportar('json')">Baixar backup</button>
+      <button class="sec" onclick="exportar('csv')">Baixar planilha</button></div>
+      <button class="sec" style="width:100%;margin-top:10px" onclick="$('#imp').click()">Restaurar backup</button>
+      <input type="file" id="imp" accept="application/json" hidden></div>`;
+}
+
+function vLocais(){
+  return `<div class="card"><h2>Locais de plantão</h2>
+    ${S.locais.map(l=>`<div class="pl" style="--c:${esc(l.cor)}" onclick="abrirLocal('${l.id}')">
+      <b>${esc(l.nome)}</b><div class="mut">${l.inicio}–${l.fim} · ${brl(l.valor)} por plantão</div></div>`).join('')||'<div class="empty">Nenhum local.</div>'}
+    <button style="width:100%" onclick="abrirLocal()">+ Novo local</button></div>`;
+}
+
+/* ---------- modal ---------- */
+const abrir=h=>{$('#modal').innerHTML=h;$('#back').classList.add('on')};
+const fechar=()=>$('#back').classList.remove('on');
+$('#back').addEventListener('click',e=>{if(e.target.id==='back')fechar()});
+
+function abrirForm(id){
+  if(!S.locais.length){alert('Cadastre um local primeiro.');view='locais';render();return}
+  const p=id?S.plantoes.find(x=>x.id===id):null;
+  const l0=p?local(p.localId):S.locais[0];
+  const v=p||{data:sel,localId:l0.id,inicio:l0.inicio,fim:l0.fim,valor:l0.valor,status:'agendado',obs:''};
+  abrir(`<h2>${p?'Editar':'Novo'} plantão</h2>
+    <label>Data</label><input type="date" id="fd" value="${v.data}">
+    <label>Local</label><select id="fl" onchange="aoTrocarLocal()">${S.locais.map(l=>`<option value="${l.id}" ${l.id===v.localId?'selected':''}>${esc(l.nome)}</option>`).join('')}</select>
+    <div class="grid2"><div><label>Início</label><input type="time" id="fi" value="${v.inicio}"></div>
+    <div><label>Fim</label><input type="time" id="ff" value="${v.fim}"></div></div>
+    <label>Valor (R$)</label><input type="number" inputmode="decimal" step="0.01" id="fv" value="${v.valor}">
+    <label>Situação</label><select id="fs">${Object.entries(STATUS).map(([k,n])=>`<option value="${k}" ${k===v.status?'selected':''}>${n}</option>`).join('')}</select>
+    <label>Observação</label><textarea id="fo" rows="2">${esc(v.obs)}</textarea>
+    ${p?'':`<label>Repetir toda semana por quantas semanas? (0 = só este dia)</label><input type="number" id="fr" min="0" max="26" value="0">`}
+    <div class="grid2" style="margin-top:16px">
+      ${p?'<button class="danger" onclick="excluir(\''+p.id+'\')">Excluir</button>':'<button class="sec" onclick="fechar()">Cancelar</button>'}
+      <button onclick="gravar('${p?p.id:''}')">Salvar</button></div>`);
+}
+function aoTrocarLocal(){
+  const l=local($('#fl').value);
+  $('#fi').value=l.inicio;$('#ff').value=l.fim;$('#fv').value=l.valor;
+}
+function gravar(id){
+  const d={data:$('#fd').value,localId:$('#fl').value,inicio:$('#fi').value,fim:$('#ff').value,
+    valor:+$('#fv').value||0,status:$('#fs').value,obs:$('#fo').value.trim()};
+  if(!d.data||!d.inicio||!d.fim){alert('Preencha data e horários.');return}
+  if(id){Object.assign(S.plantoes.find(x=>x.id===id),d)}
+  else{
+    const n=Math.min(26,Math.max(0,+($('#fr')?.value)||0));
+    for(let i=0;i<=n;i++){const dt=doIso(d.data);dt.setDate(dt.getDate()+7*i);S.plantoes.push({...d,id:uid(),data:iso(dt),status:i?'agendado':d.status})}
+  }
+  salvar();sel=d.data;mes=new Date(doIso(d.data).getFullYear(),doIso(d.data).getMonth(),1);fechar();render();
+}
+function excluir(id){
+  if(!confirm('Excluir este plantão?'))return;
+  S.plantoes=S.plantoes.filter(x=>x.id!==id);salvar();fechar();render();
+}
+function abrirLocal(id){
+  const l=id?S.locais.find(x=>x.id===id):{nome:'',cor:CORES[S.locais.length%CORES.length],valor:0,inicio:'07:00',fim:'19:00'};
+  abrir(`<h2>${id?'Editar':'Novo'} local</h2>
+    <label>Nome</label><input id="ln" value="${esc(l.nome)}">
+    <label>Cor</label><input type="color" id="lc" value="${l.cor}" style="height:44px;padding:4px">
+    <div class="grid2"><div><label>Início padrão</label><input type="time" id="li" value="${l.inicio}"></div>
+    <div><label>Fim padrão</label><input type="time" id="lf" value="${l.fim}"></div></div>
+    <label>Valor padrão por plantão (R$)</label><input type="number" inputmode="decimal" step="0.01" id="lv" value="${l.valor}">
+    <div class="grid2" style="margin-top:16px">
+      ${id?'<button class="danger" onclick="excluirLocal(\''+id+'\')">Excluir</button>':'<button class="sec" onclick="fechar()">Cancelar</button>'}
+      <button onclick="gravarLocal('${id||''}')">Salvar</button></div>`);
+}
+function gravarLocal(id){
+  const d={nome:$('#ln').value.trim(),cor:$('#lc').value,inicio:$('#li').value,fim:$('#lf').value,valor:+$('#lv').value||0};
+  if(!d.nome){alert('Informe o nome.');return}
+  if(id)Object.assign(S.locais.find(x=>x.id===id),d);else S.locais.push({id:uid(),...d});
+  salvar();fechar();render();
+}
+function excluirLocal(id){
+  const n=S.plantoes.filter(p=>p.localId===id).length;
+  if(n){alert(`Este local tem ${n} plantão(ões). Exclua ou mude esses plantões antes.`);return}
+  if(!confirm('Excluir este local?'))return;
+  S.locais=S.locais.filter(x=>x.id!==id);salvar();fechar();render();
+}
+
+/* ---------- backup ---------- */
+function baixar(nome,txt,tipo){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function exportar(t){
+  if(t==='json')return baixar(`plantoes-${iso(hoje)}.json`,JSON.stringify(S,null,1),'application/json');
+  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const linhas=[['Data','Local','Início','Fim','Horas','Valor','Situação','Observação'].join(';')];
+  [...S.plantoes].sort((a,b)=>a.data.localeCompare(b.data)).forEach(p=>linhas.push([br(p.data),q(local(p.localId).nome),p.inicio,p.fim,horas(p).toString().replace('.',','),(+p.valor).toFixed(2).replace('.',','),STATUS[p.status],q(p.obs)].join(';')));
+  baixar(`plantoes-${iso(hoje)}.csv`,'﻿'+linhas.join('\n'),'text/csv');
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='imp'||!e.target.files[0])return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const j=JSON.parse(r.result);if(!Array.isArray(j.locais)||!Array.isArray(j.plantoes))throw 0;
+    if(!confirm('Substituir os dados atuais pelo backup?'))return;
+    S=j;salvar();render();alert('Backup restaurado.');
+  }catch(_){alert('Arquivo de backup inválido.')}};
+  r.readAsText(e.target.files[0]);
+});
+
+/* ---------- eventos ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
+$('#fab').onclick=()=>abrirForm();
+$('#btnHoje').onclick=()=>{hoje=new Date();sel=iso(hoje);mes=new Date(hoje.getFullYear(),hoje.getMonth(),1);view='agenda';render()};
+render();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
