@@ -169,7 +169,7 @@ export function Estoque() {
                 />
                 <Bar dataKey="atual" name="Atual" radius={[4, 4, 0, 0]}>
                   {dadosGrafico.map((d, i) => (
-                    <Cell key={i} fill={d.atual <= d.minimo ? '#f87171' : '#e2e8f0'} />
+                    <Cell key={i} fill={d.atual <= d.minimo ? '#f87171' : '#a855f7'} />
                   ))}
                 </Bar>
                 <Bar dataKey="minimo" name="Mínimo" fill="rgba(255,255,255,0.15)" radius={[4, 4, 0, 0]} />
@@ -214,7 +214,7 @@ export function Estoque() {
           <button
             onClick={salvar}
             disabled={salvando}
-            className="rounded bg-slate-100 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-white disabled:opacity-60"
+            className="rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60 disabled:shadow-none"
           >
             {salvando ? 'Salvando...' : editandoId ? 'Salvar edição' : 'Cadastrar'}
           </button>

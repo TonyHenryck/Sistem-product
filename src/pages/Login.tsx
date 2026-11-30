@@ -13,6 +13,10 @@ export function Login() {
     return <Navigate to="/" replace />
   }
 
+  // Autenticou certo, mas esse usuario nao tem nenhum vinculo em
+  // usuario_unidade -- sem isso o form so ficaria parado, sem dizer por que.
+  const semVinculo = !carregando && session && vinculos.length === 0
+
   async function handleSubmit(evento: FormEvent) {
     evento.preventDefault()
     setErro(null)
@@ -24,24 +28,20 @@ export function Login() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950">
-      {/* Fundo PROVISORIO so pra testar o efeito de vidro - trocar antes de ir pra producao. */}
-      <img
-        src="/login-bg-provisorio.jpg"
-        alt=""
-        className="absolute inset-0 h-full w-full scale-110 object-cover blur-sm"
-      />
-      <div className="absolute inset-0 bg-slate-950/50" />
+      <div className="fundo-aurora" />
+      <div className="grade-tecnica absolute inset-0 opacity-40" />
 
       <form
         onSubmit={handleSubmit}
-        className="relative w-full max-w-sm rounded-lg border border-white/20 bg-white/10 p-8 shadow-xl backdrop-blur-xl"
+        className="animar-entrada relative w-full max-w-sm rounded-2xl border border-white/10 bg-slate-900/60 p-8 shadow-2xl backdrop-blur-xl"
       >
-        <span className="mb-4 flex h-10 w-10 items-center justify-center rounded bg-slate-300 text-sm font-semibold text-slate-900">
+        <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-sm font-semibold text-white shadow-[0_0_20px_rgba(168,85,247,0.45)]">
           RH
         </span>
-        <h1 className="mb-6 text-xl font-semibold text-white">Entrar</h1>
+        <h1 className="mb-1 text-xl font-semibold text-slate-50">Entrar</h1>
+        <p className="mb-6 text-sm text-slate-500">Sistema RH/DP + Almoxarifado</p>
 
-        <label className="mb-1 block text-sm text-slate-200" htmlFor="email">
+        <label className="mb-1 block text-sm text-slate-300" htmlFor="email">
           E-mail
         </label>
         <input
@@ -50,10 +50,10 @@ export function Login() {
           required
           value={email}
           onChange={(evento) => setEmail(evento.target.value)}
-          className="mb-4 w-full rounded border border-white/30 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-300 focus:border-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-300"
+          className="mb-4 w-full rounded-lg border border-white/10 bg-slate-950/60 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-fuchsia-400 focus:outline-none focus:ring-1 focus:ring-fuchsia-400"
         />
 
-        <label className="mb-1 block text-sm text-slate-200" htmlFor="senha">
+        <label className="mb-1 block text-sm text-slate-300" htmlFor="senha">
           Senha
         </label>
         <input
@@ -62,15 +62,20 @@ export function Login() {
           required
           value={senha}
           onChange={(evento) => setSenha(evento.target.value)}
-          className="mb-4 w-full rounded border border-white/30 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-300 focus:border-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-300"
+          className="mb-4 w-full rounded-lg border border-white/10 bg-slate-950/60 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-fuchsia-400 focus:outline-none focus:ring-1 focus:ring-fuchsia-400"
         />
 
-        {erro && <p className="mb-4 text-sm text-red-300">{erro}</p>}
+        {erro && <p className="mb-4 text-sm text-red-400">{erro}</p>}
+        {semVinculo && (
+          <p className="mb-4 text-sm text-amber-400">
+            Esse usuário não tem acesso a nenhuma unidade cadastrada. Fale com quem administra o sistema.
+          </p>
+        )}
 
         <button
           type="submit"
           disabled={enviando}
-          className="w-full rounded bg-slate-300 py-2 text-sm font-medium text-slate-900 hover:bg-slate-100 disabled:opacity-60"
+          className="w-full rounded-lg bg-gradient-to-r from-violet-500 to-fuchsia-500 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60 disabled:shadow-none"
         >
           {enviando ? 'Entrando...' : 'Entrar'}
         </button>

@@ -583,7 +583,7 @@ export function ColaboradorFicha() {
                         type="button"
                         onClick={salvarNovaJornada}
                         disabled={salvandoJornada || !novaJornada.nome}
-                        className="rounded bg-slate-100 px-3 py-1.5 text-sm text-slate-900 hover:bg-white disabled:opacity-60"
+                        className="rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1.5 text-sm font-medium text-white shadow-[0_0_14px_rgba(168,85,247,0.3)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60"
                       >
                         {salvandoJornada ? 'Salvando...' : 'Cadastrar'}
                       </button>
@@ -638,7 +638,7 @@ export function ColaboradorFicha() {
                         type="button"
                         onClick={salvarNovoHorario}
                         disabled={salvandoHorario || !novoHorario.inicio || !novoHorario.fim}
-                        className="rounded bg-slate-100 px-3 py-1.5 text-sm text-slate-900 hover:bg-white disabled:opacity-60"
+                        className="rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1.5 text-sm font-medium text-white shadow-[0_0_14px_rgba(168,85,247,0.3)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60"
                       >
                         {salvandoHorario ? 'Salvando...' : 'Cadastrar'}
                       </button>
@@ -770,7 +770,7 @@ export function ColaboradorFicha() {
         <button
           onClick={salvar}
           disabled={salvando}
-          className="rounded bg-slate-100 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-white disabled:opacity-60"
+          className="rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60 disabled:shadow-none"
         >
           {salvando ? 'Salvando...' : 'Salvar'}
         </button>

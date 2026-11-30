@@ -40,7 +40,7 @@ function Card({
   atraso?: number
 }) {
   const animado = useContagemAnimada(typeof valor === 'number' ? valor : 0)
-  const cor = alerta ? '#f87171' : '#e2e8f0'
+  const cor = alerta ? '#f87171' : '#a855f7'
   return (
     <div
       className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl transition-transform hover:-translate-y-0.5"
@@ -169,7 +169,7 @@ export function PainelInterno() {
                   <XAxis dataKey="funcao" tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 11 }} interval={0} angle={-20} textAnchor="end" height={60} />
                   <YAxis tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} width={32} allowDecimals={false} />
                   <Tooltip {...ESTILO_TOOLTIP} formatter={(v, nome) => (nome === 'valor' ? formatarMoeda(Number(v)) : v)} />
-                  <Bar dataKey="qtd" name="Diárias" fill="#e2e8f0" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="qtd" name="Diárias" fill="#a855f7" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -187,7 +187,7 @@ export function PainelInterno() {
                   <XAxis dataKey="motivo" tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 11 }} interval={0} angle={-20} textAnchor="end" height={60} />
                   <YAxis tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} width={32} allowDecimals={false} />
                   <Tooltip {...ESTILO_TOOLTIP} />
-                  <Bar dataKey="qtd" name="Diárias" fill="#e2e8f0" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="qtd" name="Diárias" fill="#a855f7" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -255,7 +255,7 @@ export function PainelInterno() {
                   <XAxis dataKey="funcao" tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 11 }} interval={0} angle={-20} textAnchor="end" height={60} />
                   <YAxis tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} width={32} allowDecimals={false} />
                   <Tooltip {...ESTILO_TOOLTIP} />
-                  <Bar dataKey="total" name="Faltas" fill="#e2e8f0" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="total" name="Faltas" fill="#a855f7" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

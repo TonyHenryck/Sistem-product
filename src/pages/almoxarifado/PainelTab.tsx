@@ -26,7 +26,7 @@ function Card({
   atraso?: number
 }) {
   const animado = useContagemAnimada(valor)
-  const cor = alerta && valor > 0 ? '#f87171' : '#e2e8f0'
+  const cor = alerta && valor > 0 ? '#f87171' : '#a855f7'
   return (
     <div
       className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl transition-transform hover:-translate-y-0.5"
@@ -106,7 +106,7 @@ export function PainelTab() {
                   />
                   <YAxis tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} width={32} allowDecimals={false} />
                   <Tooltip {...ESTILO_TOOLTIP} />
-                  <Bar dataKey="valor" name="Produtos" fill="#e2e8f0" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="valor" name="Produtos" fill="#a855f7" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -124,7 +124,7 @@ export function PainelTab() {
                   <XAxis dataKey="rotulo" tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} />
                   <YAxis tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} width={32} allowDecimals={false} />
                   <Tooltip {...ESTILO_TOOLTIP} />
-                  <Bar dataKey="valor" name="Lançamentos" fill="#e2e8f0" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="valor" name="Lançamentos" fill="#a855f7" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

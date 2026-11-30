@@ -182,7 +182,7 @@ export function Relatorios() {
         <div className="mt-3 flex gap-2">
           <button
             onClick={aplicarFiltros}
-            className="rounded bg-slate-100 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-white"
+            className="rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] transition hover:from-violet-400 hover:to-fuchsia-400"
           >
             Filtrar
           </button>
@@ -235,7 +235,7 @@ export function Relatorios() {
                     <XAxis dataKey="rotulo" tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} />
                     <YAxis tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} width={32} allowDecimals={false} />
                     <Tooltip {...ESTILO_TOOLTIP} />
-                    <Bar dataKey="valor" fill="#e2e8f0" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="valor" fill="#a855f7" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

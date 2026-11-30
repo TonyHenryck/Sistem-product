@@ -4,10 +4,10 @@ import { buscarLinhaDoTempo, type EventoLinhaDoTempo } from '../../lib/linhaDoTe
 import { formatarData } from '../../utils/data'
 
 const CORES: Record<string, string> = {
-  Admissão: '#cbd5e1',
+  Admissão: '#34d399',
   Desligamento: '#64748b',
   Falta: '#f87171',
-  'Troca de turno': '#94a3b8',
+  'Troca de turno': '#a855f7',
   Advertência: '#f87171',
 }
 
@@ -16,7 +16,7 @@ function corDoEvento(tipo: string): string {
   if (tipo.includes('Licença') || tipo === 'Férias' || tipo === 'Abono pecuniário' || tipo === 'Suspensão de contrato') {
     return '#475569'
   }
-  return '#e2e8f0'
+  return '#a855f7'
 }
 
 export function LinhaDoTempo() {

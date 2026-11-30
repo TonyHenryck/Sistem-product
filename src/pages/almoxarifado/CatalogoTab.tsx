@@ -391,7 +391,7 @@ export function CatalogoTab() {
                   type="button"
                   onClick={salvarNovaCategoria}
                   disabled={salvandoCategoria || !novaCategoria.trim()}
-                  className="shrink-0 rounded bg-slate-100 px-3 py-1.5 text-sm text-slate-900 hover:bg-white disabled:opacity-60"
+                  className="shrink-0 rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1.5 text-sm font-medium text-white shadow-[0_0_14px_rgba(168,85,247,0.3)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60"
                 >
                   Ok
                 </button>
@@ -446,7 +446,7 @@ export function CatalogoTab() {
                   type="button"
                   onClick={salvarNovaUnidade}
                   disabled={salvandoUnidade || !novaUnidadeNome.trim() || !novaUnidadeSigla.trim()}
-                  className="shrink-0 rounded bg-slate-100 px-3 py-1.5 text-sm text-slate-900 hover:bg-white disabled:opacity-60"
+                  className="shrink-0 rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1.5 text-sm font-medium text-white shadow-[0_0_14px_rgba(168,85,247,0.3)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60"
                 >
                   Ok
                 </button>
@@ -465,7 +465,7 @@ export function CatalogoTab() {
         <button
           onClick={salvar}
           disabled={salvando}
-          className="mt-4 rounded bg-slate-100 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-white disabled:opacity-60"
+          className="mt-4 rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60 disabled:shadow-none"
         >
           {salvando ? 'Salvando...' : 'Cadastrar'}
         </button>
@@ -518,7 +518,7 @@ export function CatalogoTab() {
               type="button"
               onClick={salvarNovaCategoria}
               disabled={salvandoCategoria || !novaCategoria.trim()}
-              className="shrink-0 rounded bg-slate-100 px-3 py-1.5 text-sm text-slate-900 hover:bg-white disabled:opacity-60"
+              className="shrink-0 rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1.5 text-sm font-medium text-white shadow-[0_0_14px_rgba(168,85,247,0.3)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60"
             >
               Adicionar
             </button>
@@ -589,7 +589,7 @@ export function CatalogoTab() {
               type="button"
               onClick={salvarNovaUnidade}
               disabled={salvandoUnidade || !novaUnidadeNome.trim() || !novaUnidadeSigla.trim()}
-              className="shrink-0 rounded bg-slate-100 px-3 py-1.5 text-sm text-slate-900 hover:bg-white disabled:opacity-60"
+              className="shrink-0 rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1.5 text-sm font-medium text-white shadow-[0_0_14px_rgba(168,85,247,0.3)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60"
             >
               Adicionar
             </button>
@@ -762,7 +762,7 @@ export function CatalogoTab() {
                           type="button"
                           onClick={() => registrarEntradaEmbalagem(p)}
                           disabled={salvandoEntrada || !entradaEmbalagemId || !entradaQtdPacotes}
-                          className="shrink-0 rounded bg-slate-100 px-3 py-1.5 text-sm text-slate-900 hover:bg-white disabled:opacity-60"
+                          className="shrink-0 rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1.5 text-sm font-medium text-white shadow-[0_0_14px_rgba(168,85,247,0.3)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60"
                         >
                           {salvandoEntrada ? 'Registrando...' : 'Registrar entrada'}
                         </button>
@@ -801,7 +801,7 @@ export function CatalogoTab() {
                         type="button"
                         onClick={() => salvarNovaEmbalagem(p.id)}
                         disabled={salvandoEmbalagem || !novaEmbalagemNome.trim() || !novaEmbalagemQtd.trim()}
-                        className="shrink-0 rounded bg-slate-100 px-3 py-1.5 text-sm text-slate-900 hover:bg-white disabled:opacity-60"
+                        className="shrink-0 rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1.5 text-sm font-medium text-white shadow-[0_0_14px_rgba(168,85,247,0.3)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60"
                       >
                         Adicionar
                       </button>

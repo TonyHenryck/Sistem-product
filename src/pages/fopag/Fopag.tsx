@@ -236,7 +236,7 @@ export function Fopag() {
 
           <button
             onClick={baixarResumo}
-            className="rounded bg-slate-100 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-white"
+            className="rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] transition hover:from-violet-400 hover:to-fuchsia-400"
           >
             Baixar resumo (CSV)
           </button>

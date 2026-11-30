@@ -467,7 +467,7 @@ export function Diarias() {
           <button
             onClick={salvar}
             disabled={salvando}
-            className="rounded bg-slate-100 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-white disabled:opacity-60"
+            className="rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] transition hover:from-violet-400 hover:to-fuchsia-400 disabled:opacity-60 disabled:shadow-none"
           >
             {salvando ? 'Salvando...' : editandoId ? 'Salvar alterações' : 'Registrar'}
           </button>

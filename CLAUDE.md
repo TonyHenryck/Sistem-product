@@ -53,12 +53,16 @@ Administrativo de RH e reporta a matriz em Sao Luis.
   a linha "clean" original - o objetivo agora e impressionar ao abrir, nao
   minimizar estimulo visual. Mesmo assim, informacao continua legivel:
   numero grande, contraste alto, sem efeito que atrapalhe leitura.
-- Paleta monocromatica: preto, branco e cinza (slate) em tudo - sem azul
-  nem outra cor de marca. Brilho/glow tambem usa branco/cinza, nao azul.
-  Cores semanticas (vermelho = erro/urgente, ambar = alerta, esmeralda =
-  sucesso/ativo) continuam existindo com o mesmo significado, so de tom
-  mais claro pra contrastar com fundo escuro - sao a unica cor permitida
-  fora da escala de cinza, e so aparecem onde ha alerta real.
+- Cor de marca: gradiente roxo/magenta (`violet-500` -> `fuchsia-500`,
+  tambem como `acento`/`acento-escuro`/`acento-claro` no Tailwind config).
+  Usa nesse acento: botao primario, item ativo do menu, brilho padrao dos
+  cards/indicadores, barra principal dos graficos, `.fundo-aurora`. Isso
+  substitui a paleta monocromatica anterior (preto/branco/cinza puro) -
+  decisao tomada de proposito ao ver referencia visual tipo "glassy
+  dashboard" e pedir mais cor. Cores semanticas (vermelho = erro/urgente,
+  ambar = alerta, esmeralda = sucesso/ativo) continuam reservadas pro
+  mesmo significado de sempre - nunca usa vermelho/ambar/esmeralda so por
+  estetica, sempre que houver alerta real tem que ser uma dessas.
 - Respostas curtas no chat. Prefira mostrar o diff a explicar o diff.
 - Portugues do Brasil em toda a interface e nos comentarios.
 

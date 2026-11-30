@@ -372,7 +372,7 @@ export function Sidebar() {
                   onClick={() => setGrupoFlutuante((atual) => (atual === grupo.chave ? null : grupo.chave))}
                   className={`flex w-full items-center justify-center rounded p-2 transition-colors ${
                     algumAtivo || grupoFlutuante === grupo.chave
-                      ? 'bg-white/10 text-slate-100 shadow-[0_0_12px_rgba(255,255,255,0.25)]'
+                      ? 'bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 text-white shadow-[0_0_12px_rgba(168,85,247,0.35)]'
                       : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
                   }`}
                 >
@@ -394,7 +394,7 @@ export function Sidebar() {
                           className={({ isActive }) =>
                             `flex items-center gap-2.5 rounded px-2 py-1.5 ${
                               isActive
-                                ? 'bg-white/10 font-medium text-slate-100'
+                                ? 'bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 font-medium text-white'
                                 : 'text-slate-300 hover:bg-white/5'
                             }`
                           }
@@ -432,7 +432,7 @@ export function Sidebar() {
                       className={({ isActive }) =>
                         `flex items-center gap-2.5 rounded px-2 py-1.5 text-sm transition-colors ${
                           isActive
-                            ? 'bg-white/10 font-medium text-slate-100 shadow-[0_0_10px_rgba(255,255,255,0.18)]'
+                            ? 'bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 font-medium text-white shadow-[0_0_10px_rgba(168,85,247,0.3)]'
                             : 'text-slate-300 hover:bg-white/5'
                         }`
                       }

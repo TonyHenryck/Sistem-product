@@ -107,7 +107,7 @@ export function HistoricoComparativo() {
                 <XAxis dataKey="competencia" tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} />
                 <YAxis tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 12 }} width={32} allowDecimals={false} />
                 <Tooltip {...ESTILO_TOOLTIP} />
-                <Bar dataKey="total" name="Headcount" fill="#e2e8f0" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="total" name="Headcount" fill="#a855f7" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

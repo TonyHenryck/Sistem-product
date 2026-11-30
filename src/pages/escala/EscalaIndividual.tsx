@@ -160,7 +160,7 @@ export function EscalaIndividual() {
           </button>
           <button
             onClick={() => window.print()}
-            className="ml-3 rounded bg-slate-100 px-4 py-1.5 text-sm font-medium text-slate-900 hover:bg-white"
+            className="ml-3 rounded bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-1.5 text-sm font-semibold text-white shadow-[0_0_16px_rgba(168,85,247,0.3)] transition hover:from-violet-400 hover:to-fuchsia-400"
           >
             Imprimir
           </button>

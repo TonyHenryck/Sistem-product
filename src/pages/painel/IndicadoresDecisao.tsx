@@ -129,7 +129,7 @@ export function IndicadoresDecisao() {
                     tickFormatter={(v) => `${v}%`}
                   />
                   <Tooltip {...ESTILO_TOOLTIP} formatter={(v) => `${v}%`} />
-                  <Bar dataKey="taxa" name="Turnover" fill="#e2e8f0" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="taxa" name="Turnover" fill="#a855f7" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

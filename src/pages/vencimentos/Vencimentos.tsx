@@ -77,7 +77,7 @@ export function Vencimentos() {
                 onClick={() => setFiltroTipo(null)}
                 className={`rounded-full px-3 py-1 text-xs font-medium ${
                   filtroTipo === null
-                    ? 'bg-slate-100 text-slate-900'
+                    ? 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-[0_0_10px_rgba(168,85,247,0.35)]'
                     : 'border border-white/10 text-slate-400 hover:bg-white/5'
                 }`}
               >
@@ -89,7 +89,7 @@ export function Vencimentos() {
                   onClick={() => setFiltroTipo(tipo)}
                   className={`rounded-full px-3 py-1 text-xs font-medium ${
                     filtroTipo === tipo
-                      ? 'bg-slate-100 text-slate-900'
+                      ? 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-[0_0_10px_rgba(168,85,247,0.35)]'
                       : 'border border-white/10 text-slate-400 hover:bg-white/5'
                   }`}
                 >
