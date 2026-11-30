@@ -212,6 +212,7 @@ const GRUPOS: GrupoMenu[] = [
       { rota: '/painel/linha-do-tempo', rotulo: 'Linha do tempo', icone: ICONE_LISTA },
       { rota: '/painel/historico-comparativo', rotulo: 'Histórico e comparativo', icone: ICONE_COMPARATIVO },
       { rota: '/painel/indicadores-decisao', rotulo: 'Indicadores e decisões', icone: ICONE_LAMPADA },
+      { rota: '/painel/controle-interno', rotulo: 'Controle interno', icone: ICONE_ALVO },
       { rota: '/relatorios', rotulo: 'Relatórios', icone: ICONE_RELATORIO },
     ],
   },
