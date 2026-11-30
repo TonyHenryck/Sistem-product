@@ -3,9 +3,10 @@ import { CatalogoTab } from './CatalogoTab'
 import { MovimentosTab } from './MovimentosTab'
 import { ContagemTab } from './ContagemTab'
 import { RequisicoesTab } from './RequisicoesTab'
+import { PedidosTab } from './PedidosTab'
 import { PainelTab } from './PainelTab'
 
-type Aba = 'painel' | 'catalogo' | 'movimentos' | 'contagem' | 'requisicoes'
+type Aba = 'painel' | 'catalogo' | 'movimentos' | 'contagem' | 'requisicoes' | 'pedidos'
 
 const ABAS: { chave: Aba; rotulo: string }[] = [
   { chave: 'painel', rotulo: 'Painel' },
@@ -13,6 +14,7 @@ const ABAS: { chave: Aba; rotulo: string }[] = [
   { chave: 'movimentos', rotulo: 'Movimentos' },
   { chave: 'contagem', rotulo: 'Contagem física' },
   { chave: 'requisicoes', rotulo: 'Requisições' },
+  { chave: 'pedidos', rotulo: 'Pedidos (AF)' },
 ]
 
 export function Almoxarifado() {
@@ -43,6 +45,7 @@ export function Almoxarifado() {
       {aba === 'movimentos' && <MovimentosTab />}
       {aba === 'contagem' && <ContagemTab />}
       {aba === 'requisicoes' && <RequisicoesTab />}
+      {aba === 'pedidos' && <PedidosTab />}
     </div>
   )
 }

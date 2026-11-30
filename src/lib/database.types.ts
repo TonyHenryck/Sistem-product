@@ -1661,6 +1661,87 @@ export interface Database {
         }
         Relationships: []
       }
+      pedido_compra: {
+        Row: {
+          id: string
+          empresa_id: string
+          unidade_id: string
+          codigo_af: string
+          numero_pedido: string | null
+          titulo: string | null
+          pedido_por: string | null
+          aprovado_por: string | null
+          gerado_em: string | null
+          fornecedor: string | null
+          nota_fiscal: string | null
+          status: 'Pendente' | 'Recebido' | 'Conferido' | 'Cancelado'
+          obs: string | null
+          criado_em: string
+        }
+        Insert: {
+          id?: string
+          empresa_id: string
+          unidade_id: string
+          codigo_af: string
+          numero_pedido?: string | null
+          titulo?: string | null
+          pedido_por?: string | null
+          aprovado_por?: string | null
+          gerado_em?: string | null
+          fornecedor?: string | null
+          nota_fiscal?: string | null
+          status?: 'Pendente' | 'Recebido' | 'Conferido' | 'Cancelado'
+          obs?: string | null
+          criado_em?: string
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          unidade_id?: string
+          codigo_af?: string
+          numero_pedido?: string | null
+          titulo?: string | null
+          pedido_por?: string | null
+          aprovado_por?: string | null
+          gerado_em?: string | null
+          fornecedor?: string | null
+          nota_fiscal?: string | null
+          status?: 'Pendente' | 'Recebido' | 'Conferido' | 'Cancelado'
+          obs?: string | null
+          criado_em?: string
+        }
+        Relationships: []
+      }
+      pedido_compra_item: {
+        Row: {
+          id: string
+          pedido_id: string
+          produto_id: string | null
+          produto_nome: string
+          cardapio_pedia: string | null
+          qtd_pedida: number
+          unidade_medida: string | null
+        }
+        Insert: {
+          id?: string
+          pedido_id: string
+          produto_id?: string | null
+          produto_nome: string
+          cardapio_pedia?: string | null
+          qtd_pedida: number
+          unidade_medida?: string | null
+        }
+        Update: {
+          id?: string
+          pedido_id?: string
+          produto_id?: string | null
+          produto_nome?: string
+          cardapio_pedia?: string | null
+          qtd_pedida?: number
+          unidade_medida?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: Record<string, never>
     Functions: Record<string, never>
