@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useAuth } from '../../auth/useAuth'
+import { IconeAlerta, IconeCaixa, IconeCamadas, IconeGrafico } from '../../components/icons'
 import { useContagemAnimada } from '../../hooks/useContagemAnimada'
 import { buscarResumoAlmoxarifado, type ResumoAlmoxarifado } from '../../lib/painelAlmoxarifado'
 import { mensagemErro } from '../../utils/erro'
@@ -17,23 +18,32 @@ function Card({
   valor,
   sub,
   alerta,
+  icone,
   atraso = 0,
 }: {
   titulo: string
   valor: number
   sub?: string
   alerta?: boolean
+  icone?: ReactNode
   atraso?: number
 }) {
   const animado = useContagemAnimada(valor)
   const cor = alerta && valor > 0 ? '#f87171' : '#a855f7'
   return (
     <div
-      className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl transition-transform hover:-translate-y-0.5"
+      className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-[0_8px_30px_-16px_rgba(168,85,247,0.35)] backdrop-blur-xl transition-transform hover:-translate-y-0.5"
       style={{ animationDelay: `${atraso}ms` }}
     >
       <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${cor}, transparent)` }} />
-      <p className="text-xs text-slate-400">{titulo}</p>
+      <div className="flex items-center justify-between">
+        <p className="text-xs text-slate-400">{titulo}</p>
+        {icone && (
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ backgroundColor: `${cor}22`, color: cor }}>
+            {icone}
+          </span>
+        )}
+      </div>
       <p
         className={`mt-2 text-2xl font-semibold tabular-nums ${alerta && valor > 0 ? 'text-red-400' : 'text-slate-50'}`}
         style={!(alerta && valor > 0) ? { textShadow: `0 0 24px ${cor}40` } : undefined}
@@ -79,10 +89,10 @@ export function PainelTab() {
   return (
     <div>
       <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-        <Card titulo="Produtos cadastrados" valor={resumo.totalProdutos} atraso={0} />
-        <Card titulo="Sem estoque" valor={resumo.semEstoque} alerta atraso={60} />
-        <Card titulo="Sem categoria" valor={resumo.semCategoria} alerta atraso={120} />
-        <Card titulo="Movimentações este mês" valor={resumo.movimentosMes} atraso={180} />
+        <Card titulo="Produtos cadastrados" valor={resumo.totalProdutos} icone={IconeCaixa} atraso={0} />
+        <Card titulo="Sem estoque" valor={resumo.semEstoque} alerta icone={IconeAlerta} atraso={60} />
+        <Card titulo="Sem categoria" valor={resumo.semCategoria} alerta icone={IconeCamadas} atraso={120} />
+        <Card titulo="Movimentações este mês" valor={resumo.movimentosMes} icone={IconeGrafico} atraso={180} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

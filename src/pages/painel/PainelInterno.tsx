@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useAuth } from '../../auth/useAuth'
+import { IconeAlerta, IconeCalendario, IconeCarteira, IconeDinheiro, IconePessoas, IconeRelogio } from '../../components/icons'
 import { useContagemAnimada } from '../../hooks/useContagemAnimada'
 import { buscarIndicadoresFaltas, intervaloPeriodo, type PeriodoIndicador } from '../../lib/painel'
 import {
@@ -31,23 +32,32 @@ function Card({
   valor,
   sub,
   alerta,
+  icone,
   atraso = 0,
 }: {
   titulo: string
   valor: string | number
   sub?: string
   alerta?: boolean
+  icone?: ReactNode
   atraso?: number
 }) {
   const animado = useContagemAnimada(typeof valor === 'number' ? valor : 0)
   const cor = alerta ? '#f87171' : '#a855f7'
   return (
     <div
-      className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl transition-transform hover:-translate-y-0.5"
+      className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-[0_8px_30px_-16px_rgba(168,85,247,0.35)] backdrop-blur-xl transition-transform hover:-translate-y-0.5"
       style={{ animationDelay: `${atraso}ms` }}
     >
       <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${cor}, transparent)` }} />
-      <p className="text-xs text-slate-400">{titulo}</p>
+      <div className="flex items-center justify-between">
+        <p className="text-xs text-slate-400">{titulo}</p>
+        {icone && (
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ backgroundColor: `${cor}22`, color: cor }}>
+            {icone}
+          </span>
+        )}
+      </div>
       <p
         className={`mt-2 text-2xl font-semibold tabular-nums ${alerta ? 'text-red-400' : 'text-slate-50'}`}
         style={!alerta ? { textShadow: `0 0 24px ${cor}40` } : undefined}
@@ -141,18 +151,20 @@ export function PainelInterno() {
 
       <p className="mb-2 text-sm font-medium text-slate-300">Diárias</p>
       <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-        <Card titulo="Diárias no período" valor={resumoDiarias?.total ?? 0} atraso={0} />
-        <Card titulo="Valor pago" valor={formatarMoeda(resumoDiarias?.valorTotal ?? 0)} atraso={60} />
+        <Card titulo="Diárias no período" valor={resumoDiarias?.total ?? 0} icone={IconeCalendario} atraso={0} />
+        <Card titulo="Valor pago" valor={formatarMoeda(resumoDiarias?.valorTotal ?? 0)} icone={IconeDinheiro} atraso={60} />
         <Card
           titulo="Função que mais gera diária"
           valor={resumoDiarias?.porFuncao[0]?.funcao ?? '—'}
           sub={resumoDiarias?.porFuncao[0] ? `${resumoDiarias.porFuncao[0].qtd} diária(s)` : undefined}
+          icone={IconePessoas}
           atraso={120}
         />
         <Card
           titulo="Motivo mais comum"
           valor={resumoDiarias?.porMotivo[0]?.motivo ?? '—'}
           sub={resumoDiarias?.porMotivo[0] ? `${resumoDiarias.porMotivo[0].qtd} diária(s)` : undefined}
+          icone={IconeAlerta}
           atraso={180}
         />
       </div>
@@ -232,13 +244,14 @@ export function PainelInterno() {
 
       <p className="mb-2 text-sm font-medium text-slate-300">Faltas</p>
       <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-        <Card titulo="Total de faltas" valor={indicadoresFaltas?.ranking.reduce((acc, r) => acc + r.total, 0) ?? 0} atraso={0} />
-        <Card titulo="Injustificadas" valor={injustificadas} alerta={injustificadas > 0} atraso={60} />
-        <Card titulo="Justificadas" valor={justificadas} sub="Atestado + falta abonada" atraso={120} />
+        <Card titulo="Total de faltas" valor={indicadoresFaltas?.ranking.reduce((acc, r) => acc + r.total, 0) ?? 0} icone={IconeAlerta} atraso={0} />
+        <Card titulo="Injustificadas" valor={injustificadas} alerta={injustificadas > 0} icone={IconeAlerta} atraso={60} />
+        <Card titulo="Justificadas" valor={justificadas} sub="Atestado + falta abonada" icone={IconeCalendario} atraso={120} />
         <Card
           titulo="Colaborador com mais faltas"
           valor={indicadoresFaltas?.ranking[0]?.nome ?? '—'}
           sub={indicadoresFaltas?.ranking[0] ? `${indicadoresFaltas.ranking[0].total} falta(s)` : undefined}
+          icone={IconePessoas}
           atraso={180}
         />
       </div>
@@ -267,7 +280,7 @@ export function PainelInterno() {
         <div>
           <p className="mb-2 text-sm font-medium text-slate-300">Contas fixas — competência atual</p>
           <div className="mb-3 grid grid-cols-1">
-            <Card titulo="Total de contas fixas" valor={formatarMoeda(contasFixas?.total ?? 0)} atraso={0} />
+            <Card titulo="Total de contas fixas" valor={formatarMoeda(contasFixas?.total ?? 0)} icone={IconeCarteira} atraso={0} />
           </div>
           <div className="animar-entrada overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
             <table className="w-full text-sm">
@@ -305,6 +318,7 @@ export function PainelInterno() {
               titulo="Conferência de ponto"
               valor={`${resumoPonto?.lancados ?? 0}/${resumoPonto?.ativos ?? 0}`}
               sub="Lançados dos colaboradores ativos"
+              icone={IconeRelogio}
               atraso={0}
             />
             <Card
@@ -312,6 +326,7 @@ export function PainelInterno() {
               valor={resumoPonto?.comDivergencia ?? 0}
               sub="Sistema x conferido diferente"
               alerta={(resumoPonto?.comDivergencia ?? 0) > 0}
+              icone={IconeRelogio}
               atraso={60}
             />
           </div>

@@ -138,6 +138,42 @@ function Card({
   )
 }
 
+// Parte-do-todo com so 2-3 categorias le melhor como barra segmentada do
+// que pizza/rosca (guia de visualizacao de dados) -- larguras proporcionais,
+// percentual impresso dentro do bloco quando cabe, legenda com os valores.
+function BarraSegmentada({ partes }: { partes: { nome: string; valor: number; cor: string }[] }) {
+  const total = partes.reduce((acc, p) => acc + p.valor, 0)
+  if (total <= 0) return null
+  return (
+    <div>
+      <div className="flex h-7 w-full overflow-hidden rounded-lg">
+        {partes
+          .filter((p) => p.valor > 0)
+          .map((p) => {
+            const pct = (p.valor / total) * 100
+            return (
+              <div
+                key={p.nome}
+                className="flex items-center overflow-hidden px-2 text-xs font-medium text-white"
+                style={{ width: `${pct}%`, backgroundColor: p.cor }}
+              >
+                {pct >= 15 && `${Math.round(pct)}%`}
+              </div>
+            )
+          })}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-400">
+        {partes.map((p) => (
+          <span key={p.nome} className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: p.cor }} />
+            {p.nome} — {formatarMoeda(p.valor)}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function PainelGrafico({ titulo, children, atraso = 0 }: { titulo: string; children: ReactNode; atraso?: number }) {
   return (
     <div
@@ -215,7 +251,8 @@ export function Painel() {
   }, [unidade, periodo])
 
   const { competencia: competenciaAtualStr } = competenciaAtual()
-  const custoMesAtual = serieCusto.find((c) => c.competencia === competenciaAtualStr)?.custoTotal ?? 0
+  const custoAtualDetalhe = serieCusto.find((c) => c.competencia === competenciaAtualStr)
+  const custoMesAtual = custoAtualDetalhe?.custoTotal ?? 0
   const dadosGraficoFuncao = porFuncao.map((f) => ({ funcao: f.funcao, ...f.porTipo }))
 
   const headcountAnimado = useContagemAnimada(headcount ?? 0)
@@ -292,6 +329,21 @@ export function Painel() {
           </div>
         )}
       </PainelGrafico>
+
+      <div className="mt-6">
+        <PainelGrafico titulo="Composição do custo do mês" atraso={300}>
+          {custoAtualDetalhe ? (
+            <BarraSegmentada
+              partes={[
+                { nome: 'Fixo', valor: custoAtualDetalhe.custoFixo, cor: '#338ced' },
+                { nome: 'Variável', valor: custoAtualDetalhe.custoVariavel, cor: '#e76624' },
+              ]}
+            />
+          ) : (
+            <p className="text-sm text-slate-500">Sem lançamentos de custo neste mês.</p>
+          )}
+        </PainelGrafico>
+      </div>
 
       <div className="mt-6 flex items-center justify-between">
         <h2 className="text-sm font-medium text-slate-300">Indicadores de faltas</h2>

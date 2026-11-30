@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useAuth } from '../../auth/useAuth'
+import { IconeAlerta, IconeCamadas } from '../../components/icons'
+import { useContagemAnimada } from '../../hooks/useContagemAnimada'
 import {
   atualizarItemEstoque,
   atualizarQtdAtual,
@@ -27,6 +29,28 @@ const ESTILO_TOOLTIP = {
   labelStyle: { color: '#94a3b8' },
   itemStyle: { color: '#e2e8f0' },
   cursor: { fill: 'rgba(255,255,255,0.05)' },
+}
+
+function Card({ titulo, valor, alerta, icone }: { titulo: string; valor: number; alerta?: boolean; icone: ReactNode }) {
+  const animado = useContagemAnimada(valor)
+  const cor = alerta && valor > 0 ? '#f87171' : '#a855f7'
+  return (
+    <div className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-[0_8px_30px_-16px_rgba(168,85,247,0.35)] backdrop-blur-xl transition-transform hover:-translate-y-0.5">
+      <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${cor}, transparent)` }} />
+      <div className="flex items-center justify-between">
+        <p className="text-xs text-slate-400">{titulo}</p>
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ backgroundColor: `${cor}22`, color: cor }}>
+          {icone}
+        </span>
+      </div>
+      <p
+        className={`mt-2 text-2xl font-semibold tabular-nums ${alerta && valor > 0 ? 'text-red-400' : 'text-slate-50'}`}
+        style={!(alerta && valor > 0) ? { textShadow: `0 0 24px ${cor}40` } : undefined}
+      >
+        {animado}
+      </p>
+    </div>
+  )
 }
 
 export function Estoque() {
@@ -134,6 +158,11 @@ export function Estoque() {
   return (
     <div>
       <h1 className="mb-4 text-lg font-semibold text-slate-100">Estoque (material de escritório e operação)</h1>
+
+      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <Card titulo="Itens cadastrados" valor={itens.length} icone={IconeCamadas} />
+        <Card titulo="Abaixo do mínimo" valor={abaixoDoMinimo.length} alerta icone={IconeAlerta} />
+      </div>
 
       {abaixoDoMinimo.length > 0 && (
         <div className="mb-4 rounded border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-400">
