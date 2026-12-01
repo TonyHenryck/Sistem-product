@@ -445,6 +445,7 @@ export interface Database {
           descontar: boolean
           perde_dsr: boolean
           notificado: boolean
+          precisa_substituicao: boolean
           obs: string | null
           arquivo_local: string | null
           ativo: boolean
@@ -469,6 +470,7 @@ export interface Database {
           descontar?: boolean
           perde_dsr?: boolean
           notificado?: boolean
+          precisa_substituicao?: boolean
           obs?: string | null
           arquivo_local?: string | null
           ativo?: boolean
@@ -493,6 +495,7 @@ export interface Database {
           descontar?: boolean
           perde_dsr?: boolean
           notificado?: boolean
+          precisa_substituicao?: boolean
           obs?: string | null
           arquivo_local?: string | null
           ativo?: boolean

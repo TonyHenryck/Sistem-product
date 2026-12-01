@@ -25,6 +25,7 @@ const vazio = {
   descontar: true,
   perdeDsr: false,
   notificado: false,
+  precisaSubstituicao: true,
   obs: '',
 }
 
@@ -121,6 +122,7 @@ export function Faltas() {
       descontar: f.descontar,
       perdeDsr: f.perde_dsr,
       notificado: f.notificado,
+      precisaSubstituicao: f.precisa_substituicao,
       obs: f.obs ?? '',
     })
     setErro(null)
@@ -176,6 +178,7 @@ export function Faltas() {
         descontar: form.descontar,
         perde_dsr: form.perdeDsr,
         notificado: form.notificado,
+        precisa_substituicao: form.precisaSubstituicao,
         obs: form.obs || null,
       }
 
@@ -343,6 +346,14 @@ export function Faltas() {
             />
             Colaborador notificado
           </label>
+          <label className="flex items-center gap-2 text-sm text-slate-400">
+            <input
+              type="checkbox"
+              checked={form.precisaSubstituicao}
+              onChange={(e) => setForm({ ...form, precisaSubstituicao: e.target.checked })}
+            />
+            Precisa de substituição
+          </label>
         </div>
 
         {erro && <p className="mt-3 text-sm text-red-400">{erro}</p>}
@@ -378,20 +389,21 @@ export function Faltas() {
               <th className="px-3 py-2 font-medium">Tempo perdido</th>
               <th className="px-3 py-2 font-medium">Descontar</th>
               <th className="px-3 py-2 font-medium">Perde DSR</th>
+              <th className="px-3 py-2 font-medium">Substituição</th>
               <th className="px-3 py-2 font-medium"></th>
             </tr>
           </thead>
           <tbody>
             {carregando && (
               <tr>
-                <td colSpan={8} className="px-3 py-4 text-center text-slate-500">
+                <td colSpan={9} className="px-3 py-4 text-center text-slate-500">
                   Carregando...
                 </td>
               </tr>
             )}
             {!carregando && faltas.length === 0 && (
               <tr>
-                <td colSpan={8} className="px-3 py-4 text-center text-slate-500">
+                <td colSpan={9} className="px-3 py-4 text-center text-slate-500">
                   Nenhuma falta registrada.
                 </td>
               </tr>
@@ -405,6 +417,15 @@ export function Faltas() {
                 <td className="px-3 py-2 text-slate-400">{formatarIntervalo(f.tempo_perdido) || '—'}</td>
                 <td className="px-3 py-2 text-slate-400">{f.descontar ? 'Sim' : 'Não'}</td>
                 <td className="px-3 py-2 text-slate-400">{f.perde_dsr ? 'Sim' : 'Não'}</td>
+                <td className="px-3 py-2">
+                  {f.precisa_substituicao ? (
+                    <span className="text-slate-400">Sim</span>
+                  ) : (
+                    <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-xs font-medium text-amber-300">
+                      Não precisa
+                    </span>
+                  )}
+                </td>
                 <td className="px-3 py-2 text-right whitespace-nowrap">
                   <button type="button" onClick={() => editar(f)} className="text-xs text-slate-400 hover:underline">
                     Editar
