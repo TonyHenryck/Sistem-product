@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
 import { contarVencimentosUrgentes } from '../../lib/vencimentos'
@@ -291,6 +291,13 @@ export function Sidebar() {
   const [headcount, setHeadcount] = useState(0)
   const location = useLocation()
 
+  // Pilula deslizante atras do item ativo: medida em cima do DOM real (nao da
+  // pra prever a posicao so com CSS, porque o grupo pode estar fechado/aberto
+  // e a lista tem altura variavel), por isso o par de Map + useLayoutEffect.
+  const refsWrapper = useRef<Map<string, HTMLDivElement>>(new Map())
+  const refsItem = useRef<Map<string, HTMLAnchorElement>>(new Map())
+  const [pilula, setPilula] = useState<{ chave: string; top: number; height: number } | null>(null)
+
   useEffect(() => {
     if (!unidade) return
     contarVencimentosUrgentes(unidade.id).then(setContagemVencimentos)
@@ -304,6 +311,24 @@ export function Sidebar() {
     }
     setGrupoFlutuante(null)
   }, [location.pathname])
+
+  useLayoutEffect(() => {
+    if (recolhida) {
+      setPilula(null)
+      return
+    }
+    const grupoAtivo = GRUPOS.find((g) => g.itens.some((i) => estaAtivo(location.pathname, i.rota)))
+    const itemAtivo = grupoAtivo?.itens.find((i) => estaAtivo(location.pathname, i.rota))
+    const wrapper = grupoAtivo ? refsWrapper.current.get(grupoAtivo.chave) : undefined
+    const el = itemAtivo ? refsItem.current.get(itemAtivo.rota) : undefined
+    if (grupoAtivo && wrapper && el && gruposAbertos.has(grupoAtivo.chave)) {
+      const retWrapper = wrapper.getBoundingClientRect()
+      const retItem = el.getBoundingClientRect()
+      setPilula({ chave: grupoAtivo.chave, top: retItem.top - retWrapper.top, height: retItem.height })
+    } else {
+      setPilula(null)
+    }
+  }, [location.pathname, recolhida, gruposAbertos])
 
   function alternarGrupo(chave: string) {
     setGruposAbertos((atual) => {
@@ -423,17 +448,32 @@ export function Sidebar() {
               </button>
 
               {aberto && (
-                <div className="animar-entrada ml-[13px] space-y-0.5 border-l border-white/10 py-0.5 pl-2.5">
+                <div
+                  ref={(el) => {
+                    if (el) refsWrapper.current.set(grupo.chave, el)
+                    else refsWrapper.current.delete(grupo.chave)
+                  }}
+                  className="animar-entrada relative ml-[13px] space-y-0.5 border-l border-white/10 py-0.5 pl-2.5"
+                >
+                  {pilula?.chave === grupo.chave && (
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute left-0 right-0 rounded-r border-l-2 border-fuchsia-400 bg-gradient-to-r from-violet-500/25 via-fuchsia-500/15 to-fuchsia-500/5 shadow-[0_0_14px_rgba(168,85,247,0.35)] transition-[top,height] duration-300 ease-out"
+                      style={{ top: pilula.top, height: pilula.height }}
+                    />
+                  )}
                   {grupo.itens.map((item) => (
                     <NavLink
                       key={item.rota}
+                      ref={(el) => {
+                        if (el) refsItem.current.set(item.rota, el)
+                        else refsItem.current.delete(item.rota)
+                      }}
                       to={item.rota}
                       end={item.rota === '/'}
                       className={({ isActive }) =>
-                        `flex items-center gap-2.5 rounded px-2 py-1.5 text-sm transition-colors ${
-                          isActive
-                            ? 'bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 font-medium text-white shadow-[0_0_10px_rgba(168,85,247,0.3)]'
-                            : 'text-slate-300 hover:bg-white/5'
+                        `relative flex items-center gap-2.5 rounded px-2 py-1.5 text-sm transition-colors ${
+                          isActive ? 'font-medium text-white' : 'text-slate-300 hover:bg-white/5'
                         }`
                       }
                     >
