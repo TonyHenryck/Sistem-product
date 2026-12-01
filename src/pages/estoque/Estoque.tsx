@@ -35,7 +35,7 @@ function Card({ titulo, valor, alerta, icone }: { titulo: string; valor: number;
   const animado = useContagemAnimada(valor)
   const cor = alerta && valor > 0 ? '#f87171' : '#a855f7'
   return (
-    <div className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-[0_8px_30px_-16px_rgba(168,85,247,0.35)] backdrop-blur-xl transition-transform hover:-translate-y-0.5">
+    <div className="cartao-vidro animar-entrada relative overflow-hidden rounded-xl p-4 transition-transform hover:-translate-y-0.5">
       <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${cor}, transparent)` }} />
       <div className="flex items-center justify-between">
         <p className="text-xs text-slate-400">{titulo}</p>
@@ -171,7 +171,7 @@ export function Estoque() {
       )}
 
       {itens.length > 0 && (
-        <div className="animar-entrada mb-6 rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl">
+        <div className="cartao-vidro animar-entrada mb-6 rounded-xl p-4">
           <p className="mb-3 text-sm font-medium text-slate-300">Estoque atual x mínimo</p>
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer>
@@ -208,7 +208,7 @@ export function Estoque() {
         </div>
       )}
 
-      <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+      <div className="cartao-vidro mb-6 rounded-xl p-4">
         <p className="mb-3 text-sm font-medium text-slate-300">{editandoId ? 'Editar item' : 'Novo item'}</p>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-6">
           <div className="col-span-2">
@@ -259,7 +259,7 @@ export function Estoque() {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+      <div className="cartao-vidro overflow-x-auto rounded-xl">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/10 text-left text-slate-500">

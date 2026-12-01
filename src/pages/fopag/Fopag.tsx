@@ -125,7 +125,7 @@ export function Fopag() {
         />
       </div>
 
-      <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+      <div className="cartao-vidro mb-6 rounded-xl p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm text-slate-400">
@@ -164,7 +164,7 @@ export function Fopag() {
                 Pendências de pagamento <span className="text-slate-500">({pendencias.length})</span>
               </h2>
             </div>
-            <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+            <div className="cartao-vidro overflow-x-auto rounded-xl">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-white/10 text-left text-slate-500">
@@ -201,7 +201,7 @@ export function Fopag() {
             <h2 className="mb-2 text-sm font-medium text-slate-300">
               Diárias em aberto <span className="text-slate-500">({diarias.length})</span>
             </h2>
-            <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+            <div className="cartao-vidro overflow-x-auto rounded-xl">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-white/10 text-left text-slate-500">

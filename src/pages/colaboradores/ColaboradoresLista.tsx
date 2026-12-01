@@ -161,7 +161,7 @@ export function ColaboradoresLista() {
         </label>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+      <div className="cartao-vidro overflow-x-auto rounded-xl">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/10 text-left text-slate-500">

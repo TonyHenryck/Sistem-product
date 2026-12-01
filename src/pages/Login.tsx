@@ -27,13 +27,16 @@ export function Login() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950">
-      <div className="fundo-aurora" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden">
+      <div className="fundo-aurora">
+        <div className="aurora-extra" />
+      </div>
+      <div className="fundo-grao" />
       <div className="grade-tecnica absolute inset-0 opacity-40" />
 
       <form
         onSubmit={handleSubmit}
-        className="animar-entrada relative w-full max-w-sm rounded-2xl border border-white/10 bg-slate-900/60 p-8 shadow-2xl backdrop-blur-xl"
+        className="cartao-vidro animar-entrada relative w-full max-w-sm rounded-2xl p-8 shadow-2xl"
       >
         <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-sm font-semibold text-white shadow-[0_0_20px_rgba(168,85,247,0.45)]">
           RH

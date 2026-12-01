@@ -189,7 +189,7 @@ export function ContagemTab() {
 
   return (
     <div>
-      <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+      <div className="cartao-vidro mb-6 rounded-xl p-4">
         <p className="mb-1 text-sm font-medium text-slate-300">Importar Posição de Estoque (Teknisa)</p>
         <p className="mb-3 text-xs text-slate-500">
           Arraste o PDF do relatório EST31100 aqui. O sistema casa cada produto pelo código do Teknisa e cria uma
@@ -283,7 +283,7 @@ export function ContagemTab() {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div>
-          <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+          <div className="cartao-vidro mb-6 rounded-xl p-4">
             <p className="mb-3 text-sm font-medium text-slate-300">Nova contagem</p>
             <div className="grid grid-cols-3 gap-3">
               <input type="date" value={novaData} onChange={(e) => setNovaData(e.target.value)} className={inputCls} />
@@ -298,7 +298,7 @@ export function ContagemTab() {
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+          <div className="cartao-vidro overflow-x-auto rounded-xl">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-white/10 text-left text-slate-500">
@@ -354,7 +354,7 @@ export function ContagemTab() {
           {!selecionada ? (
           <p className="text-sm text-slate-500">Selecione uma contagem à esquerda.</p>
         ) : (
-          <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+          <div className="cartao-vidro rounded-xl p-4">
             <div className="mb-3 flex items-center justify-between">
               <p className="text-sm font-medium text-slate-300">
                 Itens — {formatarData(selecionada.data)} ({selecionada.status})

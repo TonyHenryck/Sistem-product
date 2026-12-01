@@ -93,7 +93,7 @@ export function Relatorios() {
         </select>
       </div>
 
-      <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4 print:hidden">
+      <div className="cartao-vidro mb-6 rounded-xl p-4 print:hidden">
         <p className="mb-3 text-sm font-medium text-slate-300">Filtros</p>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {usaFiltroPeriodo(tipoRelatorio) && (
@@ -226,7 +226,7 @@ export function Relatorios() {
       {!carregando && resultado && (
         <>
           {resultado.grafico && resultado.grafico.dados.length > 0 && (
-            <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl print:border-slate-300 print:bg-white">
+            <div className="cartao-vidro mb-6 rounded-xl p-4 print:border-slate-300 print:bg-white">
               <p className="mb-3 text-sm font-medium text-slate-300 print:text-slate-900">{resultado.grafico.titulo}</p>
               <div style={{ width: '100%', height: 240 }}>
                 <ResponsiveContainer>
@@ -242,7 +242,7 @@ export function Relatorios() {
             </div>
           )}
 
-          <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl print:border-slate-300 print:bg-white">
+          <div className="cartao-vidro overflow-x-auto rounded-xl print:border-slate-300 print:bg-white">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-white/10 text-left text-slate-500 print:border-slate-300 print:text-slate-600">

@@ -345,7 +345,7 @@ export function CatalogoTab() {
 
   return (
     <div>
-      <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+      <div className="cartao-vidro mb-6 rounded-xl p-4">
         <p className="mb-3 text-sm font-medium text-slate-300">Novo produto</p>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           <div>
@@ -472,7 +472,7 @@ export function CatalogoTab() {
       </div>
 
       {gerenciandoCategorias && (
-        <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+        <div className="cartao-vidro mb-6 rounded-xl p-4">
           <div className="mb-3 flex items-center justify-between">
             <p className="text-sm font-medium text-slate-300">Categorias de produto</p>
             <button
@@ -527,7 +527,7 @@ export function CatalogoTab() {
       )}
 
       {gerenciandoUnidades && (
-        <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+        <div className="cartao-vidro mb-6 rounded-xl p-4">
           <div className="mb-3 flex items-center justify-between">
             <p className="text-sm font-medium text-slate-300">Unidades de medida</p>
             <button
@@ -597,7 +597,7 @@ export function CatalogoTab() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+      <div className="cartao-vidro overflow-x-auto rounded-xl">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/10 text-left text-slate-500">

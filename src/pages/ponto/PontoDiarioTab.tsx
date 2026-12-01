@@ -140,7 +140,7 @@ export function PontoDiarioTab() {
 
   return (
     <div>
-      <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+      <div className="cartao-vidro mb-6 rounded-xl p-4">
         <p className="mb-1 text-sm font-medium text-slate-300">Importar "Relatório de Pontos Geral" (PDF)</p>
         <p className="mb-3 text-xs text-slate-500">
           O PDF que você baixa toda sexta no FACEPONTO. Lê as batidas de cada colaborador e calcula as
@@ -250,7 +250,7 @@ export function PontoDiarioTab() {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+      <div className="cartao-vidro overflow-x-auto rounded-xl">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/10 text-left text-slate-500">

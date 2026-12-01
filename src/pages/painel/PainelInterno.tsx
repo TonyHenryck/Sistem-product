@@ -46,7 +46,7 @@ function Card({
   const cor = alerta ? '#f87171' : '#a855f7'
   return (
     <div
-      className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-[0_8px_30px_-16px_rgba(168,85,247,0.35)] backdrop-blur-xl transition-transform hover:-translate-y-0.5"
+      className="cartao-vidro animar-entrada relative overflow-hidden rounded-xl p-4 transition-transform hover:-translate-y-0.5"
       style={{ animationDelay: `${atraso}ms` }}
     >
       <div className="absolute inset-x-0 top-0 h-[2px]" style={{ background: `linear-gradient(90deg, transparent, ${cor}, transparent)` }} />
@@ -71,7 +71,7 @@ function Card({
 
 function Painel({ titulo, children, atraso = 0 }: { titulo: string; children: ReactNode; atraso?: number }) {
   return (
-    <div className="animar-entrada rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl" style={{ animationDelay: `${atraso}ms` }}>
+    <div className="cartao-vidro animar-entrada rounded-xl p-4" style={{ animationDelay: `${atraso}ms` }}>
       <p className="mb-3 text-sm font-medium text-slate-300">{titulo}</p>
       {children}
     </div>
@@ -207,7 +207,7 @@ export function PainelInterno() {
         </Painel>
       </div>
 
-      <div className="animar-entrada mb-6 overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+      <div className="cartao-vidro animar-entrada mb-6 overflow-x-auto rounded-xl">
         <p className="px-4 pt-4 text-sm font-medium text-slate-300">Diárias recentes</p>
         <table className="mt-3 w-full text-sm">
           <thead>
@@ -282,7 +282,7 @@ export function PainelInterno() {
           <div className="mb-3 grid grid-cols-1">
             <Card titulo="Total de contas fixas" valor={formatarMoeda(contasFixas?.total ?? 0)} icone={IconeCarteira} atraso={0} />
           </div>
-          <div className="animar-entrada overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+          <div className="cartao-vidro animar-entrada overflow-x-auto rounded-xl">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-white/10 text-left text-slate-500">

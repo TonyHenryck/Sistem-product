@@ -242,7 +242,7 @@ export function Escala() {
             </table>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+          <div className="cartao-vidro rounded-xl p-4">
             {!diaSelecionado ? (
               <p className="text-sm text-slate-500">Clique num dia do calendário pra ver quem trabalha.</p>
             ) : (

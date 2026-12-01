@@ -12,7 +12,7 @@ const ESTILO_TOOLTIP = {
 
 function CardIndicador({ titulo, valor, sub, alerta }: { titulo: string; valor: string; sub: string; alerta: boolean }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl">
+    <div className="cartao-vidro rounded-xl p-4">
       <p className="text-xs text-slate-500">{titulo}</p>
       <p className={`mt-1 text-2xl font-semibold ${alerta ? 'text-amber-300' : 'text-slate-100'}`}>{valor}</p>
       <p className="mt-1 text-xs text-slate-500">{sub}</p>
@@ -99,7 +99,7 @@ export function IndicadoresDecisao() {
             />
           </div>
 
-          <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl">
+          <div className="cartao-vidro mb-6 rounded-xl p-4">
             <p className="mb-3 text-sm font-medium text-slate-300">O que pede atenção</p>
             <ul className="space-y-2">
               {alertas.map((a, i) => (
@@ -114,7 +114,7 @@ export function IndicadoresDecisao() {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl">
+          <div className="cartao-vidro rounded-xl p-4">
             <p className="mb-3 text-sm font-medium text-slate-300">Turnover — últimos 6 meses</p>
             <div style={{ width: '100%', height: 240 }}>
               <ResponsiveContainer>

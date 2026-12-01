@@ -372,7 +372,7 @@ export function ColaboradorFicha() {
       </div>
 
       {!modoNovo && (
-        <div className="mb-4 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+        <div className="cartao-vidro mb-4 rounded-xl p-4">
           <p className="mb-2 text-xs font-medium text-slate-500">Documentos (ASO, contrato...)</p>
           {anexos.length === 0 && <p className="mb-2 text-xs text-slate-500">Nenhum documento.</p>}
           <ul className="mb-2 space-y-1">
@@ -452,7 +452,7 @@ export function ColaboradorFicha() {
         ))}
       </div>
 
-      <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+      <div className="cartao-vidro rounded-xl p-4">
         {aba === 'gerais' && (
           <div className="grid grid-cols-2 gap-4">
             <Campo label="Nome" className="col-span-2" input={<input {...campo('nome')} className={inputCls} />} />

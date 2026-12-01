@@ -6,7 +6,7 @@ function ListaBarras({ titulo, grupos }: { titulo: string; grupos: GrupoContagem
   const maximo = Math.max(1, ...grupos.map((g) => g.total))
 
   return (
-    <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+    <div className="cartao-vidro rounded-xl p-4">
       <p className="mb-3 text-sm font-medium text-slate-300">{titulo}</p>
       {grupos.length === 0 && <p className="text-sm text-slate-500">Sem dados.</p>}
       <div className="space-y-2">
@@ -58,7 +58,7 @@ export function QuadroPessoal() {
 
       {quadro && (
         <>
-          <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+          <div className="cartao-vidro mb-6 rounded-xl p-4">
             <p className="text-xs text-slate-500">Colaboradores ativos</p>
             <p className="mt-1 text-2xl font-semibold text-slate-100">{quadro.totalAtivos}</p>
           </div>

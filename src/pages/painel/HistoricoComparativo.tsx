@@ -29,7 +29,7 @@ function Comparativo({ titulo, atual, anterior, formatar }: { titulo: string; at
   const desceu = diferenca < 0
 
   return (
-    <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+    <div className="cartao-vidro rounded-xl p-4">
       <p className="text-xs text-slate-500">{titulo}</p>
       <p className="mt-1 text-2xl font-semibold text-slate-100">{formatar(atual)}</p>
       <p className={`mt-1 text-xs ${subiu ? 'text-red-400' : desceu ? 'text-emerald-400' : 'text-slate-500'}`}>
@@ -98,7 +98,7 @@ export function HistoricoComparativo() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+        <div className="cartao-vidro rounded-xl p-4">
           <p className="mb-3 text-sm font-medium text-slate-300">Headcount (6 meses)</p>
           <div style={{ width: '100%', height: 220 }}>
             <ResponsiveContainer>
@@ -113,7 +113,7 @@ export function HistoricoComparativo() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+        <div className="cartao-vidro rounded-xl p-4">
           <p className="mb-3 text-sm font-medium text-slate-300">Custo mensal (6 meses)</p>
           <div style={{ width: '100%', height: 220 }}>
             <ResponsiveContainer>
@@ -128,7 +128,7 @@ export function HistoricoComparativo() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4 md:col-span-2">
+        <div className="cartao-vidro rounded-xl p-4 md:col-span-2">
           <p className="mb-3 text-sm font-medium text-slate-300">Absenteísmo — dias perdidos (6 meses)</p>
           <div style={{ width: '100%', height: 220 }}>
             <ResponsiveContainer>

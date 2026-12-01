@@ -4,12 +4,18 @@
 
 @layer base {
   body {
-    @apply bg-slate-950 text-slate-100;
+    @apply text-slate-100;
+    background-color: #050711;
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% -10%, rgba(88, 28, 135, 0.25), transparent 60%),
+      linear-gradient(180deg, #060818 0%, #050711 45%, #020309 100%);
+    background-attachment: fixed;
   }
 }
 
-/* Fundo ambiente: dois blobs de luz se movendo devagar atras do conteudo.
-   Baixa opacidade e blur pesado - e textura, nao deve competir com o dado. */
+/* Fundo ambiente: blobs de luz grandes se movendo devagar atras do conteudo,
+   mais uma camada de grao sutil por cima - textura tipo foto desfocada, nao
+   um gradiente chapado. Baixa opacidade, nao deve competir com o dado. */
 @keyframes aurora-um {
   0%, 100% { transform: translate(-10%, -10%) scale(1); }
   50% { transform: translate(10%, 5%) scale(1.15); }
@@ -17,6 +23,10 @@
 @keyframes aurora-dois {
   0%, 100% { transform: translate(5%, 10%) scale(1); }
   50% { transform: translate(-10%, -5%) scale(1.1); }
+}
+@keyframes aurora-tres {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  50% { transform: translate(-6%, 8%) scale(1.08); }
 }
 
 .fundo-aurora {
@@ -30,31 +40,83 @@
 .fundo-aurora::after {
   content: '';
   position: absolute;
-  width: 50vw;
-  height: 50vw;
-  max-width: 700px;
-  max-height: 700px;
+  width: 55vw;
+  height: 55vw;
+  max-width: 760px;
+  max-height: 760px;
   border-radius: 9999px;
-  filter: blur(120px);
-  opacity: 0.22;
+  filter: blur(130px);
+  opacity: 0.28;
 }
 .fundo-aurora::before {
-  top: -10%;
-  left: -5%;
+  top: -15%;
+  left: -8%;
   background: radial-gradient(circle, #a855f7, transparent 70%);
   animation: aurora-um 22s ease-in-out infinite;
 }
 .fundo-aurora::after {
-  bottom: -15%;
-  right: -5%;
+  bottom: -20%;
+  right: -8%;
   background: radial-gradient(circle, #ec4899, transparent 70%);
   animation: aurora-dois 26s ease-in-out infinite;
+}
+.fundo-aurora .aurora-extra {
+  position: absolute;
+  top: 25%;
+  left: 40%;
+  width: 45vw;
+  height: 45vw;
+  max-width: 620px;
+  max-height: 620px;
+  border-radius: 9999px;
+  filter: blur(140px);
+  opacity: 0.16;
+  background: radial-gradient(circle, #f59e0b, transparent 70%);
+  animation: aurora-tres 30s ease-in-out infinite;
+}
+.fundo-aurora::after,
+.fundo-aurora::before,
+.fundo-aurora .aurora-extra {
+  mix-blend-mode: screen;
+}
+
+/* Grao bem fino por cima de tudo, pra tirar a sensacao de gradiente digital
+   "chapado" e parecer mais uma textura de ambiente real. */
+.fundo-grao {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Grade tecnica sutil - pontos finos, quase imperceptiveis, so pra dar textura. */
 .grade-tecnica {
   background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+/* Cartao de vidro "premium": fundo em camadas (tinta + leve gradiente de luz
+   vindo de cima, como reflexo num vidro real), blur mais forte, borda que
+   acende mais no topo, sombra em duas camadas (contato + flutuacao) com um
+   leve halo do acento. Troca o antigo "bg-slate-900/60 backdrop-blur-xl"
+   plano usado em todo canto. */
+.cartao-vidro {
+  position: relative;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 35%),
+    linear-gradient(rgba(15, 17, 32, 0.66), rgba(15, 17, 32, 0.66));
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.07) inset,
+    0 24px 48px -24px rgba(0, 0, 0, 0.65),
+    0 8px 20px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(168, 85, 247, 0.05);
 }
 
 @keyframes pulso-glow {

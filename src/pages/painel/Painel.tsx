@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useAuth } from '../../auth/useAuth'
+import { Delta } from '../../components/Delta'
 import { mensagemErro } from '../../utils/erro'
 import { useContagemAnimada } from '../../hooks/useContagemAnimada'
 import {
@@ -99,6 +100,8 @@ function Card({
   icone,
   destaque,
   sub,
+  delta,
+  subirEBom,
   atraso = 0,
 }: {
   titulo: string
@@ -107,11 +110,13 @@ function Card({
   icone: ReactNode
   destaque?: boolean
   sub?: string
+  delta?: number | null
+  subirEBom?: boolean
   atraso?: number
 }) {
   return (
     <div
-      className="animar-entrada relative overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl transition-transform hover:-translate-y-0.5"
+      className="cartao-vidro animar-entrada relative overflow-hidden rounded-xl p-4 transition-transform hover:-translate-y-0.5"
       style={{ animationDelay: `${atraso}ms` }}
     >
       <div
@@ -127,12 +132,15 @@ function Card({
           {icone}
         </span>
       </div>
-      <p
-        className={`mt-2 text-2xl font-semibold tabular-nums ${destaque ? 'text-red-400' : 'text-slate-50'}`}
-        style={!destaque ? { textShadow: `0 0 24px ${cor}40` } : undefined}
-      >
-        {valor}
-      </p>
+      <div className="mt-2 flex items-center gap-2">
+        <p
+          className={`text-2xl font-semibold tabular-nums ${destaque ? 'text-red-400' : 'text-slate-50'}`}
+          style={!destaque ? { textShadow: `0 0 24px ${cor}40` } : undefined}
+        >
+          {valor}
+        </p>
+        {delta !== undefined && <Delta valor={delta} subirEBom={subirEBom} />}
+      </div>
       {sub && <p className="mt-1 text-xs text-slate-500">{sub}</p>}
     </div>
   )
@@ -177,7 +185,7 @@ function BarraSegmentada({ partes }: { partes: { nome: string; valor: number; co
 function PainelGrafico({ titulo, children, atraso = 0 }: { titulo: string; children: ReactNode; atraso?: number }) {
   return (
     <div
-      className="animar-entrada rounded-xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-xl"
+      className="cartao-vidro animar-entrada rounded-xl p-4"
       style={{ animationDelay: `${atraso}ms` }}
     >
       <p className="mb-3 text-sm font-medium text-slate-300">{titulo}</p>
@@ -251,8 +259,11 @@ export function Painel() {
   }, [unidade, periodo])
 
   const { competencia: competenciaAtualStr } = competenciaAtual()
-  const custoAtualDetalhe = serieCusto.find((c) => c.competencia === competenciaAtualStr)
+  const indiceMesAtual = serieCusto.findIndex((c) => c.competencia === competenciaAtualStr)
+  const custoAtualDetalhe = indiceMesAtual >= 0 ? serieCusto[indiceMesAtual] : undefined
   const custoMesAtual = custoAtualDetalhe?.custoTotal ?? 0
+  const custoMesAnterior = indiceMesAtual > 0 ? serieCusto[indiceMesAtual - 1]?.custoTotal : null
+  const deltaCusto = custoMesAnterior ? ((custoMesAtual - custoMesAnterior) / custoMesAnterior) * 100 : null
   const dadosGraficoFuncao = porFuncao.map((f) => ({ funcao: f.funcao, ...f.porTipo }))
 
   const headcountAnimado = useContagemAnimada(headcount ?? 0)
@@ -281,7 +292,15 @@ export function Painel() {
           sub={`${absenteismo?.faltasInjustificadas ?? 0} falta(s) · ${absenteismo?.atestados ?? 0} atestado(s)`}
           atraso={60}
         />
-        <Card titulo="Custo do mês" valor={formatarMoeda(custoAnimado)} cor="#a855f7" icone={ICONE_CARTEIRA} atraso={120} />
+        <Card
+          titulo="Custo do mês"
+          valor={formatarMoeda(custoAnimado)}
+          cor="#a855f7"
+          icone={ICONE_CARTEIRA}
+          delta={deltaCusto}
+          subirEBom={false}
+          atraso={120}
+        />
         <Card
           titulo="Furos de escala"
           valor={String(furosAnimado)}
@@ -399,7 +418,7 @@ export function Painel() {
         </PainelGrafico>
       </div>
 
-      <div className="animar-entrada mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+      <div className="cartao-vidro animar-entrada mt-3 overflow-x-auto rounded-xl">
         <p className="px-4 pt-4 text-sm font-medium text-slate-300">Colaboradores com mais faltas</p>
         <table className="mt-3 w-full text-sm">
           <thead>

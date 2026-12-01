@@ -155,7 +155,7 @@ export function PedidosTab() {
 
   return (
     <div>
-      <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+      <div className="cartao-vidro mb-6 rounded-xl p-4">
         <p className="mb-1 text-sm font-medium text-slate-300">Importar Autorização de Fornecimento (AF)</p>
         <p className="mb-3 text-xs text-slate-500">
           Arraste o PDF da AF que vem da matriz (Nexus). O sistema identifica o pedido, o período e os itens pedidos —
@@ -241,7 +241,7 @@ export function PedidosTab() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl">
+        <div className="cartao-vidro overflow-x-auto rounded-xl">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-white/10 text-left text-slate-500">
@@ -302,7 +302,7 @@ export function PedidosTab() {
           {!selecionado ? (
             <p className="text-sm text-slate-500">Selecione um pedido à esquerda.</p>
           ) : (
-            <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+            <div className="cartao-vidro rounded-xl p-4">
               <p className="mb-3 text-sm font-medium text-slate-300">
                 {selecionado.codigo_af} {selecionado.numero_pedido && `· Pedido #${selecionado.numero_pedido}`}
               </p>

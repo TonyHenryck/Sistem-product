@@ -79,7 +79,7 @@ export function DiarioBordo() {
         Registro de orientações, reuniões e ocorrências do dia a dia — fica no histórico da unidade.
       </p>
 
-      <div className="mb-6 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+      <div className="cartao-vidro mb-6 rounded-xl p-4">
         <p className="mb-3 text-sm font-medium text-slate-300">Nova entrada</p>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           <div>
@@ -153,7 +153,7 @@ export function DiarioBordo() {
           <p className="text-sm text-slate-500">Nenhuma entrada registrada ainda.</p>
         )}
         {entradas.map((e) => (
-          <div key={e.id} className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4">
+          <div key={e.id} className="cartao-vidro rounded-xl p-4">
             <div className="mb-1 flex items-center justify-between">
               <p className="text-sm font-medium text-slate-100">{e.titulo}</p>
               <span className="text-xs text-slate-500">{formatarData(e.data)}</span>
